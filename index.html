@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minha Biblioteca - Notion Style</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="header-banner">
+        <img src="./img/Banner.JPG" alt="Header" class="cover-img">
+        <div class="icon-wrapper">
+            <div class="icon-box"><span class="page-icon">📖</span></div>
+        </div>
+    </header>
+
+    <div class="container">
+        <main class="content">
+            <h1 class="page-title">Lista de Leitura</h1>
+
+            <div class="toggle-container">
+                <details open>
+                    <summary>✨ LISTA DE DESEJOS ✨</summary>
+                    <div class="toggle-content">
+                        <div class="book-list-card" id="wishlist-container"></div>
+                        <button class="btn-add-page" onclick="addWishlistItem()">+ Novo desejo</button>
+                    </div>
+                </details>
+            </div>
+
+            <hr class="separator">
+
+            <section class="gallery-container">
+                <div class="gallery-header">
+                    <h2 class="section-subtitle">Livros</h2>
+                    <div class="gallery-toolbar">
+                        <div class="toolbar-left">
+                            <button id="tab-all" class="btn-tab active" onclick="filterGallery('all')">⠿ Todos</button>
+                            <button id="tab-month" class="btn-tab" onclick="filterGallery('month')">⠿ Por mês</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="book-grid" id="book-grid"></div>
+            </section>
+
+            <section class="table-container">
+                <div class="table-header-row"> 
+                    <div class="table-title">📅 Calendário de Leitura</div>
+                    <button class="btn-new" onclick="addTableBook()">Nova <span class="arrow">⌄</span></button>
+                </div>
+                <div class="table-wrapper">
+                    <table class="notion-table">
+                        <thead>
+                            <tr>
+                                <th><span class="th-icon">👜</span> Livros</th>
+                                <th><span class="th-icon">➔</span> Data</th>
+                                <th><span class="th-icon">➔</span> Autor (a)</th>
+                                <th><span class="th-icon">➔</span> Saga</th>
+                                <th><span class="th-icon">🔗</span> Link</th>
+                                <th><span class="th-icon">✕</span></th>
+                            </tr>
+                        </thead>
+                        <tbody id="reading-body"></tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <button class="theme-toggle" onclick="toggleTheme()" id="theme-btn">🌙</button>
+
+    <script src="script.js"></script>
+    <script src="darkmood.js"></script>
+</body>
+</html>
